@@ -11,4 +11,3 @@ Imagine that you have an application that uploads files. All is well until the s
 The solution:
 
 1. Set up a serverless S3 uploader app for a test drive, where you can upload a JPG file and it will push the file from the browser to an S3 bucket via a use of a Lambda function. What’s happening behind the scenes is a two-step process — first, the web page calls the Lambda function to request the upload URL, and then it uploads the JPG file directly to the S3 bucket:
-![](/Users/GeraldFShieldsJr/Desktop/images/Screen Shot 2019-08-05 at 2.54.00 PM.png) -> ![](/Users/GeraldFShieldsJr/Desktop/images/Screen Shot 2019-08-05 at 2.54.28 PM.png)
