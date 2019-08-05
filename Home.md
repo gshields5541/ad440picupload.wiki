@@ -22,39 +22,39 @@ How to setup the app:
 1. Create a S3 bucket as a location to store the files. 
 2. Configure the S3 Bucket Policy:
 
-    {
-     "Version": "2012-10-17",
-     "Statement": [
-         {
-             "Sid": "AddPerm",
-             "Effect": "Allow",
-             "Principal": "*",
-             "Action": [
-                 "s3:PutObject",
-                 "s3:PutObjectAcl"
-             ],
-             "Resource": [
-                 "arn:aws:s3:::mypicbin/*.jpg",
-                 "arn:aws:s3:::mypicbin/*.png",
-                 "arn:aws:s3:::mypicbin/*.gif"
-             ]
-         },
-         {
-             "Sid": "AddPerm",
-             "Effect": "Deny",
-             "Principal": "*",
-             "Action": [
-                "s3:PutObject",
-                "s3:PutObjectAcl"
-             ],
-             "NotResource": [
-                "arn:aws:s3:::mypicbin/*.jpg",
-                "arn:aws:s3:::mypicbin/*.png",
-                "arn:aws:s3:::mypicbin/*.gif"
-             ]
-         }
-     ]
- }
+  >  {
+>     "Version": "2012-10-17",
+>     "Statement": [
+>         {
+>             "Sid": "AddPerm",
+>             "Effect": "Allow",
+>             "Principal": "*",
+>             "Action": [
+>                 "s3:PutObject",
+>                 "s3:PutObjectAcl"
+>             ],
+>             "Resource": [
+>                 "arn:aws:s3:::mypicbin/*.jpg",
+>                 "arn:aws:s3:::mypicbin/*.png",
+>                 "arn:aws:s3:::mypicbin/*.gif"
+>             ]
+>         },
+>         {
+>             "Sid": "AddPerm",
+>             "Effect": "Deny",
+>             "Principal": "*",
+>             "Action": [
+>                 "s3:PutObject",
+>                 "s3:PutObjectAcl"
+>             ],
+>             "NotResource": [
+>                 "arn:aws:s3:::mypicbin/*.jpg",
+>                 "arn:aws:s3:::mypicbin/*.png",
+>                 "arn:aws:s3:::mypicbin/*.gif"
+>             ]
+>         }
+>     ]
+> }
 3. Configure the S3 CORS policy: An example will look like this:
 4. Create a Lambda function that can sign a URL which allows PUT upload for each file to S3. Make sure to setup an execution role for the Lambda so it should have at least PutObject and PutObjectAcl permission on your S3 bucket. 
 5. Set up an Api Gateway API with an OPTIONS method (to pass the preflight check) and a POST method with these CORS settings: 
