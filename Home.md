@@ -12,6 +12,8 @@ The solution:
 
 Set up a serverless S3 uploader app for a test drive, where you can upload a JPG file and it will push the file from the browser to an S3 bucket via a use of a Lambda function. What’s happening behind the scenes is a two-step process — first, the web page calls the Lambda function to request the upload URL, and then it uploads the JPG file directly to the S3 bucket. AWS Lambda lets you run an application without rigging or managing servers. It is an event-driven computing platform. The code is executed in Lambda upon configured event trigger (in this case AWS's Api Gateway):
 
+/Users/GeraldFShieldsJr/Desktop/images/Screen Shot 2019-08-05 at 2.54.00 PM.png
+
 1. Once a file been added, request the GetSignedURL API to have a pre-signed URL to upload file directly to S3
 Process one file at a time, the Dropzone.options.url is changes over time for each file
 2. Use a PUT method to simplify configuration on S3 (But use a POST method in the AWS API Gateway), so we should modify the upload behavior of Dropzone (it always uses a formData scenario)
@@ -20,39 +22,6 @@ How to setup the app:
 
 1. Create a S3 bucket as a location to store the files. Configure the Bucket Policy An example will look like this:
 
-{
-    "Version": "2012-10-17",
-    "Statement": [
-        {
-            "Sid": "AddPerm",
-            "Effect": "Allow",
-            "Principal": "*",
-            "Action": [
-                "s3:PutObject",
-                "s3:PutObjectAcl"
-            ],
-            "Resource": [
-                "arn:aws:s3:::mypicbin/*.jpg",
-                "arn:aws:s3:::mypicbin/*.png",
-                "arn:aws:s3:::mypicbin/*.gif"
-            ]
-        },
-        {
-            "Sid": "AddPerm",
-            "Effect": "Deny",
-            "Principal": "*",
-            "Action": [
-                "s3:PutObject",
-                "s3:PutObjectAcl"
-            ],
-            "NotResource": [
-                "arn:aws:s3:::mypicbin/*.jpg",
-                "arn:aws:s3:::mypicbin/*.png",
-                "arn:aws:s3:::mypicbin/*.gif"
-            ]
-        }
-    ]
-}
 
 Also, configure the S3 CORS policy: An example will look like this:
 
