@@ -26,8 +26,8 @@ How to setup the app:
 5. Set up an Api Gateway API with an OPTIONS method (to pass the preflight check) and a POST method with these CORS settings: 
    OPTIONS: Method must have a MOCK backend and the following headers: 
 
-          Access-Control-Allow-Headers 'Content-Type,X-Amz-Date,Authorization,x-requested-with' Access-Control
-          Allow-Methods ‘PUT,OPTIONS'
+          Access-Control-Allow-Headers 'Content-Type,X-Amz-Date,Authorization,x-requested-with' 
+          Access-Control-Allow-Methods ‘PUT,OPTIONS'
           Access-Control-Allow-Origin '*'
 
    POST: method has:
