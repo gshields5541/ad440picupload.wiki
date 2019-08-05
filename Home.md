@@ -12,7 +12,6 @@ The solution:
 
 Set up a serverless S3 uploader app for a test drive, where you can upload a JPG file and it will push the file from the browser to an S3 bucket via a use of a Lambda function. What’s happening behind the scenes is a two-step process — first, the web page calls the Lambda function to request the upload URL, and then it uploads the JPG file directly to the S3 bucket. AWS Lambda lets you run an application without rigging or managing servers. It is an event-driven computing platform. The code is executed in Lambda upon configured event trigger (in this case AWS's Api Gateway):
 
-/Users/GeraldFShieldsJr/Desktop/images/Screen Shot 2019-08-05 at 2.54.00 PM.png
 
 1. Once a file been added, request the GetSignedURL API to have a pre-signed URL to upload file directly to S3
 Process one file at a time, the Dropzone.options.url is changes over time for each file
@@ -20,54 +19,16 @@ Process one file at a time, the Dropzone.options.url is changes over time for ea
 
 How to setup the app:
 
-1. Create a S3 bucket as a location to store the files. Configure the Bucket Policy An example will look like this:
+1. Create a S3 bucket as a location to store the files. 
+2. Configure the S3 Bucket Policy:
+3. Configure the S3 CORS policy: An example will look like this:
+4. Create a Lambda function that can sign a URL which allows PUT upload for each file to S3. Make sure to setup an execution role for the Lambda so it should have at least PutObject and PutObjectAcl permission on your S3 bucket. 
+5. Set up an Api Gateway API with an OPTIONS method (to pass the preflight check) and a POST method with these CORS settings: 
+   OPTIONS: Method must have a MOCK backend and the following headers: 
 
+          Access-Control-Allow-Headers 'Content-Type,X-Amz-Date,Authorization,x-requested-with' Access-Control
+          Allow-Methods ‘PUT,OPTIONS'
+          Access-Control-Allow-Origin '*'
 
-Also, configure the S3 CORS policy: An example will look like this:
-
-<?xml version="1.0" encoding="UTF-8"?>
-<CORSConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
-<CORSRule>
-    <AllowedOrigin>*</AllowedOrigin>
-    <AllowedMethod>GET</AllowedMethod>
-    <MaxAgeSeconds>3000</MaxAgeSeconds>
-    <AllowedHeader>Authorization</AllowedHeader>
-</CORSRule>
-<CORSRule>
-    <AllowedOrigin>*</AllowedOrigin>
-    <AllowedMethod>PUT</AllowedMethod>
-    <MaxAgeSeconds>3000</MaxAgeSeconds>
-    <AllowedHeader>*</AllowedHeader>
-</CORSRule>
-</CORSConfiguration>
-
-
-2. Create a Lambda function that can sign a URL which allows PUT upload for each file to S3. Make sure to setup an execution role for the Lambda so it should have at least PutObject and PutObjectAcl permission on your S3 bucket. An example Role might looks like:
-
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Action": [
-        "logs:CreateLogGroup",
-        "logs:CreateLogStream",
-        "logs:PutLogEvents"
-      ],
-      "Resource": "arn:aws:logs:*:*:*"
-    },
-    {
-        "Effect": "Allow",
-        "Action": [
-            "s3:PutObject",
-            "s3:PutObjectAcl"
-        ],
-        "Resource": [
-            "arn:aws:s3:::<YOUR_BUCKET_NAME>/*"
-        ]
-    }
-  ]
-}
-
-
-3. 
+   POST: method has:
+         "Access-Control-Allow-Origin": "*"
