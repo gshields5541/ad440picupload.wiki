@@ -31,7 +31,9 @@ How to setup the app:
 
 <img width="516" alt="Screen Shot 2019-08-05 at 4 49 56 PM" src="https://user-images.githubusercontent.com/20196881/62501803-3d71da00-b7a1-11e9-9c00-44b50df70f59.png">
 
-4. Create a Lambda function that can sign a URL which allows PUT upload for each file to S3. Make sure to setup an execution role for the Lambda so it should have at least PutObject and PutObjectAcl permission on your S3 bucket.
+4. Create a Lambda function that can sign a URL which allows PUT upload for each file to S3. Make sure to setup an execution role for the Lambda so it should have at least PutObject and PutObjectAcl permission on your S3 bucket. An example of the execution role would be this:
+
+<img width="535" alt="Screen Shot 2019-07-31 at 5 37 59 PM" src="https://user-images.githubusercontent.com/20196881/62566862-cd199600-b83e-11e9-9d79-70237696db10.png">
 
 5. In the Lambda function copy the getSignedURL code in the index.js of the Lambda:
 
@@ -48,5 +50,10 @@ Be sure to setup the AWS_BUCKET_NAME environmental settings below.
           Access-Control-Allow-Methods ‘PUT,OPTIONS'
           Access-Control-Allow-Origin '*'
 
-   POST: method has:
+<img width="1001" alt="Screen Shot 2019-08-06 at 11 45 38 AM" src="https://user-images.githubusercontent.com/20196881/62567295-c0e20880-b83f-11e9-9278-4797949b6554.png">
+
+
+   POST: method has a Lambda backend and the following header:
          "Access-Control-Allow-Origin": "*"
+
+<img width="981" alt="Screen Shot 2019-08-06 at 11 48 49 AM" src="https://user-images.githubusercontent.com/20196881/62567533-3352e880-b840-11e9-8263-2787913d496e.png">
