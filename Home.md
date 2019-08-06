@@ -10,7 +10,7 @@ Imagine that you have an application that uploads files. All is well until the s
 
 The solution:
 
-Set up a serverless S3 uploader app for a test drive, where you can upload a JPG file and it will push the file from the browser to an S3 bucket via a use of a Lambda function. What’s happening behind the scenes is a two-step process — first, the web page calls the Lambda function to request the upload URL, and then it uploads the JPG file directly to the S3 bucket. AWS Lambda lets you run an application without rigging or managing servers. It is an event-driven computing platform. The code is executed in Lambda upon configured event trigger (in this case AWS's API Gateway):
+Set up a serverless S3 uploader app for a test drive, where you can upload a JPG file and it will push the file from the browser to an S3 bucket via a use of a Lambda function. What’s happening behind the scenes is a two-step process — first, the web page calls the Lambda function to request the upload URL, and then it uploads the JPG file directly to the S3 bucket. AWS Lambda lets you run an application without rigging or managing servers. It is an event-driven computing platform. The code is executed in Lambda upon configured event trigger (in this case AWS's API Gateway). The code executes only when needed and can scale automatically to handle a few requests per day, and even support more than thousands of requests per second:
 
 <img width="1440" alt="Screen Shot 2019-08-05 at 2 54 00 PM" src="https://user-images.githubusercontent.com/20196881/62501523-1bc42300-b7a0-11e9-9cca-1e49f8a8bb65.png"> 
 <img width="1440" alt="Screen Shot 2019-08-05 at 2 54 28 PM" src="https://user-images.githubusercontent.com/20196881/62501524-1bc42300-b7a0-11e9-8856-463b2b0ab645.png">
@@ -37,7 +37,7 @@ How to setup the app:
 
 <img width="1222" alt="Screen Shot 2019-08-05 at 4 53 29 PM" src="https://user-images.githubusercontent.com/20196881/62501952-f0423800-b7a1-11e9-9c32-e44e3b9af2d0.png">
 
-6. Set up an Api Gateway API with an OPTIONS method (to pass the preflight check) and a POST method with these CORS settings: 
+6. Set up and deploy an API Gateway API with an OPTIONS method (to pass the preflight check) and a POST method with these CORS settings: 
    OPTIONS: Method must have a MOCK backend and the following headers: 
 
           Access-Control-Allow-Headers 'Content-Type,X-Amz-Date,Authorization,x-requested-with' 
