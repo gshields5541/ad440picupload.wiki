@@ -37,6 +37,10 @@ How to setup the app:
 
 <img width="1222" alt="Screen Shot 2019-08-05 at 4 53 29 PM" src="https://user-images.githubusercontent.com/20196881/62501952-f0423800-b7a1-11e9-9c32-e44e3b9af2d0.png">
 
+Be sure to setup the AWS_BUCKET_NAME environmental settings below.
+
+<img width="1280" alt="Screen Shot 2019-08-06 at 11 32 23 AM" src="https://user-images.githubusercontent.com/20196881/62566534-07366800-b83e-11e9-988c-33b5617d8901.png">
+
 6. Set up and deploy an API Gateway API with an OPTIONS method (to pass the preflight check) and a POST method with these CORS settings: 
    OPTIONS: Method must have a MOCK backend and the following headers: 
 
