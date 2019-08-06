@@ -13,7 +13,7 @@ The solution:
 Set up a serverless S3 uploader app for a test drive, where you can upload a JPG file and it will push the file from the browser to an S3 bucket via a use of a Lambda function. What’s happening behind the scenes is a two-step process — first, the web page calls the Lambda function to request the upload URL, and then it uploads the JPG file directly to the S3 bucket. AWS Lambda lets you run an application without rigging or managing servers. It is an event-driven computing platform. The code is executed in Lambda upon configured event trigger (in this case AWS's API Gateway). The code executes only when needed and can scale automatically to handle a few requests per day, and even support more than thousands of requests per second:
 
 <img width="1440" alt="Screen Shot 2019-08-05 at 2 54 00 PM" src="https://user-images.githubusercontent.com/20196881/62501523-1bc42300-b7a0-11e9-9cca-1e49f8a8bb65.png"> 
-<img width="1440" alt="Screen Shot 2019-08-05 at 2 54 28 PM" src="https://user-images.githubusercontent.com/20196881/62501524-1bc42300-b7a0-11e9-8856-463b2b0ab645.png">
+<img width="1440" alt="Screen Shot 2019-08-05 at 2 54 28 PM" src="https://user-images.githubusercontent.com/20196881/62569532-909c6900-b843-11e9-8bf9-e11f19a6d505.png">
 
 
 1. Once a file been added, request the GetSignedURL API to have a pre-signed URL to upload file directly to S3
@@ -41,7 +41,7 @@ How to setup the app:
 
 Be sure to setup the AWS_BUCKET_NAME environmental settings below.
 
-<img width="1280" alt="Screen Shot 2019-08-06 at 11 32 23 AM" src="https://user-images.githubusercontent.com/20196881/62566534-07366800-b83e-11e9-988c-33b5617d8901.png">
+<img width="1280" alt="Screen Shot 2019-08-06 at 11 32 23 AM" src="https://user-images.githubusercontent.com/20196881/62569219-37343a00-b843-11e9-9021-9704da0572ef.png">
 
 6. Set up and deploy an API Gateway API with an OPTIONS method (to pass the preflight check) and a POST method with these CORS settings: 
    OPTIONS: Method must have a MOCK backend and the following headers: 
